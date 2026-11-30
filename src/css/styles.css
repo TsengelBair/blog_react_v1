@@ -497,24 +497,25 @@ body,
 .pagination__btn {
   min-width: 42px;
   padding: 0.55rem 0.9rem;
-
   font-size: 0.95rem;
   font-family: inherit;
   font-weight: 500;
   line-height: 1;
   color: #273453;
-
   background-color: #ffffff;
   border: 1px solid #d0d7e6;
   border-radius: 4px;
-
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.pagination__btn:hover:not(:disabled) {
-  background-color: #f5f7fb;
-  border-color: #b4bfd4;
+/* hover/focus — ТОЛЬКО для неактивных */
+@media (hover: hover) and (pointer: fine) {
+  .pagination__btn:not(.pagination__btn--active):hover:not(:disabled),
+  .pagination__btn:not(.pagination__btn--active):focus-visible:not(:disabled) {
+    background-color: #f5f7fb;
+    border-color: #b4bfd4;
+  }
 }
 
 .pagination__btn:focus-visible {
@@ -527,16 +528,15 @@ body,
   cursor: default;
 }
 
-.pagination__btn--active {
+/* активная — всегда тёмная */
+.pagination__btn--active,
+.pagination__btn--active:hover,
+.pagination__btn--active:focus,
+.pagination__btn--active:focus-visible {
   color: #ffffff;
   background-color: #273453;
   border-color: #273453;
   cursor: default;
-}
-
-.pagination__btn--active:hover {
-  background-color: #273453;
-  border-color: #273453;
 }
 
 .nav__link {
