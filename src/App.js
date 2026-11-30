@@ -107,6 +107,7 @@ function App() {
   }
 
   const goToPage = (n) => {
+    if (n === page) return;        
     setPage(n);
 
     const params = new URLSearchParams();
@@ -116,8 +117,11 @@ function App() {
     const base = activeCategory ? `/${activeCategory}` : "/";
 
     window.history.pushState({}, "", query ? `${base}?${query}` : base);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  };
 
   const onSearchClicked = (value) => {
     const q = value.trim();
