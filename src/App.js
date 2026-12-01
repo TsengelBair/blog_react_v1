@@ -19,6 +19,19 @@ const PER_PAGE = 5;
   по сути индикатор, что статья открыта)
 */
 
+// "DD.MM.YYYY" -> timestamp, чтобы корректно сравнивать даты
+const parseArticleDate = (ddmmyyyy) => {
+  const [d, m, y] = ddmmyyyy.split(".").map(Number);
+  return new Date(y, m - 1, d).getTime();
+};
+
+// сортирует по дате (новые сверху) и присваивает id = 1, 2, 3…
+const withGeneratedIds = (articles) =>
+  articles
+    .slice()
+    .sort((a, b) => parseArticleDate(b.date) - parseArticleDate(a.date))
+    .map((article, index) => ({ ...article, id: index + 1 }));
+
 function App() {
   const [articlesPreviewData, setArticlesPreviewData] = useState([]);
   const [error, setError] = useState(null);
@@ -34,9 +47,9 @@ function App() {
       if (!res.ok) throw new Error("Не удалось загрузить статьи");
       return res.json();
     })
-    .then(setArticlesPreviewData)
+    .then((data) => setArticlesPreviewData(withGeneratedIds(data)))
     .catch((err) => setError(err.message))
-    .finally(setLoading(false));
+    .finally(() => setLoading(false));
   }, []);
   /*
     Подписываемся на popstate, чтобы при навигации браузера («назад/вперёд») синхронизировать состояние (currentSrc, activeCategory) с URL:
@@ -218,7 +231,7 @@ function App() {
           ) : (
             visible.map((a) => (
               <ArticlePreview
-                key={a.id}
+                key={a.contentFile}
                 title={a.title}
                 date={a.date}
                 image={a.image}

@@ -1,6 +1,5 @@
 [
   {
-    "id": 1,
     "title": "scp без боли: как копировать файлы с локальных VM и удалённых серверов",
     "categories": ["linux"],
     "date": "01.12.2026",
@@ -9,7 +8,6 @@
     "contentFile": "/articles/scp.md"
   },
   {
-    "id": 2,
     "title": "std::move или как под капотом работает move семантика",
     "categories": ["cpp"],
     "date": "16.11.2026",
@@ -18,7 +16,6 @@
     "contentFile": "/articles/std_move.md"
   },
   {
-    "id": 3,
     "title": "Two Sum или лучшая задача на LeetCode",
     "categories": ["algorithms", "cpp"],
     "date": "09.05.2026",
@@ -27,7 +24,6 @@
     "contentFile": "/articles/two_sum.md"
   },
   {
-    "id": 4,
     "title": "Ускоряем массив одной строчкой: reserve в std::vector",
     "categories": ["cpp"],
     "date": "29.04.2026",
@@ -36,7 +32,6 @@
     "contentFile": "/articles/reserve.md"
   },
   {
-    "id": 5,
     "title": "Создание переменной в цикле: оптимизация или миф?",
     "categories": ["cpp"],
     "date": "24.04.2026",
@@ -45,7 +40,6 @@
     "contentFile": "/articles/loop_tmp.md"
   },
   {
-    "id": 6,
     "title": "Неявные индексы из коробки в postgres",
     "categories": ["postgres"],
     "date": "20.04.2026",
@@ -54,7 +48,6 @@
     "contentFile": "/articles/sql_indices.md"
   },
   {
-    "id": 7,
     "title": "Git: как откатить изменения — от рабочей копии до последнего коммита",
     "categories": ["git"],
     "date": "19.04.2026",
@@ -63,7 +56,6 @@
     "contentFile": "/articles/git_commands.md"
   },
   {
-    "id": 8,
     "title": "Метод анализа иерархий Томаса Саати: как выбрать лучшего кандидата",
     "categories": ["algorithms", "math"],
     "date": "11.01.2026",
@@ -72,7 +64,6 @@
     "contentFile": "/articles/saati.md"
   },
   {
-    "id": 9,
     "title": "Шифрование и дешифрование данных без хэширования",
     "categories": ["cpp", "algorithms"],
     "date": "27.10.2025",
